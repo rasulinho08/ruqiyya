@@ -295,6 +295,18 @@ body {
     margin-bottom: 2rem;
     font-weight: 700;
     text-shadow: 2px 2px 10px var(--shadow);
+    animation: title-glow 3s ease-in-out infinite;
+}
+
+@keyframes title-glow {
+    0%, 100% {
+        text-shadow: 2px 2px 10px var(--shadow);
+        transform: scale(1);
+    }
+    50% {
+        text-shadow: 2px 2px 20px rgba(255, 105, 180, 0.6), 0 0 25px rgba(255, 182, 193, 0.5);
+        transform: scale(1.02);
+    }
 }
 
 .about-text p {
@@ -417,6 +429,7 @@ body {
     position: absolute;
     font-size: 2rem;
     animation: sparkle-float 4s infinite ease-in-out;
+    filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.6));
 }
 
 .sparkle:nth-child(1) {
@@ -443,10 +456,34 @@ body {
     animation-delay: -3s;
 }
 
+.sparkle:nth-child(5) {
+    top: 50%;
+    left: 5%;
+    animation-delay: -1.5s;
+}
+
+.sparkle:nth-child(6) {
+    top: 50%;
+    right: 5%;
+    animation-delay: -2.5s;
+}
+
 @keyframes sparkle-float {
     0%, 100% {
         transform: translateY(0) rotate(0deg) scale(1);
-        opacity: 0.6;
+        opacity: 0.7;
+    }
+    25% {
+        transform: translateY(-15px) rotate(90deg) scale(1.2);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(0) rotate(180deg) scale(1);
+        opacity: 0.7;
+    }
+    75% {
+        transform: translateY(-10px) rotate(270deg) scale(1.1);
+        opacity: 1;
     }
     50% {
         transform: translateY(-20px) rotate(180deg) scale(1.2);
@@ -549,6 +586,63 @@ body {
     }
 }
 
+/* Hearts row styling */
+.hearts-row {
+    font-size: 2rem;
+    text-align: center;
+    margin-top: 2rem !important;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Kiss message styling */
+.kiss-message {
+    font-size: 1.4rem !important;
+    text-align: center;
+    margin-top: 2rem !important;
+    font-weight: 600;
+    color: #FF1493;
+    animation: heartbeat 1.3s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.15);
+    }
+    50% {
+        transform: scale(1);
+    }
+}
+
+/* Floating animation for emojis in text */
+.wishes-text p:first-child,
+.main-greeting p:first-child {
+    font-size: 1.5rem !important;
+    font-weight: 700;
+    color: #FF1493;
+    animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+@keyframes gentle-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
 @media (max-width: 480px) {
     .main-greeting,
     .about-content,
@@ -625,3 +719,693 @@ html {
 .main-title .letter:nth-child(23) { animation-delay: 1.15s; }
 .main-title .emoji:nth-child(24) { animation-delay: 1.2s; }
 .main-title .emoji:nth-child(25) { animation-delay: 1.3s; }
+
+/* Falling Hearts Animation */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+}
+
+.falling-heart {
+    position: absolute;
+    top: -50px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5));
+}
+
+@keyframes fall {
+    0% {
+        top: -50px;
+        transform: translateX(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(30px) rotate(180deg);
+    }
+    100% {
+        top: 100vh;
+        transform: translateX(-30px) rotate(360deg);
+        opacity: 0.3;
+    }
+}
+
+/* Confetti Animation */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9997;
+    overflow: hidden;
+}
+
+.confetto {
+    position: absolute;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+    animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        top: -10px;
+        transform: translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        top: 100vh;
+        transform: translateX(100px) rotate(var(--rotation, 360deg));
+        opacity: 0.5;
+    }
+}
+
+/* Balloons Animation */
+.balloons-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9996;
+    overflow: hidden;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    font-size: 3rem;
+    animation: float-up 15s ease-in-out infinite;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+}
+
+.balloon-1 {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.balloon-2 {
+    left: 30%;
+    animation-delay: -3s;
+}
+
+.balloon-3 {
+    left: 60%;
+    animation-delay: -6s;
+}
+
+.balloon-4 {
+    left: 85%;
+    animation-delay: -9s;
+}
+
+@keyframes float-up {
+    0% {
+        bottom: -100px;
+        transform: translateX(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateX(50px) rotate(10deg);
+        opacity: 1;
+    }
+    100% {
+        bottom: 110vh;
+        transform: translateX(-30px) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+/* Birthday Cake Animation */
+.cake-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    animation: cake-bounce 3s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.cake-container:hover {
+    transform: scale(1.1);
+}
+
+.cake-hint {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 105, 180, 0.9);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    animation: hint-pulse 1.5s ease-in-out infinite;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+@keyframes hint-pulse {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+@keyframes cake-bounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-15px) scale(1.05);
+    }
+}
+
+.birthday-cake {
+    position: relative;
+    width: 80px;
+    height: 100px;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+}
+
+.cake-layer {
+    position: absolute;
+    width: 100%;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+    border: 3px solid #FF1493;
+}
+
+.layer1 {
+    bottom: 0;
+    height: 30px;
+    width: 80px;
+}
+
+.layer2 {
+    bottom: 28px;
+    height: 30px;
+    width: 70px;
+    left: 5px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-color: #FF8C00;
+}
+
+.layer3 {
+    bottom: 56px;
+    height: 25px;
+    width: 60px;
+    left: 10px;
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    border-color: #FF1493;
+}
+
+.candle {
+    position: absolute;
+    width: 5px;
+    height: 20px;
+    background: linear-gradient(to bottom, #FFE4B5, #FFD700);
+    border-radius: 2px;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.candle2 {
+    left: 30%;
+}
+
+.candle3 {
+    left: 70%;
+}
+
+.flame {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    background: radial-gradient(circle, #FFF700 0%, #FF6B00 50%, #FF0000 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.3s infinite alternate;
+    filter: blur(1px);
+}
+
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) scale(1) translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.1) translateY(-2px);
+        opacity: 0.8;
+    }
+}
+
+@keyframes blow-out {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateX(-50%) scale(1.5) translateY(-10px);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.5) translateY(-20px);
+    }
+}
+
+/* Wish Card Modal */
+.wish-card-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    padding: 20px;
+}
+
+.wish-card-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.wish-card {
+    background: linear-gradient(135deg, #FFE5E9 0%, #FFF0F5 50%, #FFE5F0 100%);
+    border-radius: 30px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(255, 105, 180, 0.5);
+    border: 3px solid rgba(255, 182, 193, 0.5);
+    transform: scale(0.7) translateY(-50px);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+}
+
+.wish-card-overlay.active .wish-card {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.wish-card-header {
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.wish-card-header h2 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: #FF1493;
+    margin: 0;
+    text-shadow: 2px 2px 10px rgba(255, 105, 180, 0.3);
+}
+
+.wish-emoji {
+    font-size: 2.5rem;
+    animation: spin-emoji 3s ease-in-out infinite;
+}
+
+@keyframes spin-emoji {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(20deg) scale(1.2);
+    }
+}
+
+.wish-card-content {
+    color: #4A4A4A;
+    line-height: 1.8;
+}
+
+.wish-card-content p {
+    margin-bottom: 20px;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+}
+
+.wish-main {
+    text-align: center;
+    font-size: clamp(1.2rem, 3vw, 1.5rem) !important;
+    font-weight: 700;
+    color: #FF1493;
+    margin-bottom: 25px !important;
+    animation: wish-glow 2s ease-in-out infinite;
+}
+
+@keyframes wish-glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        transform: scale(1);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+        transform: scale(1.05);
+    }
+}
+
+.wish-list {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+}
+
+.wish-list li {
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    border-left: 4px solid #FF69B4;
+    font-size: clamp(0.95rem, 2.3vw, 1.1rem);
+    transform: translateX(-20px);
+    opacity: 0;
+    animation: slide-in 0.5s ease forwards;
+    box-shadow: 0 3px 10px rgba(255, 182, 193, 0.2);
+}
+
+.wish-list li:nth-child(1) { animation-delay: 0.1s; }
+.wish-list li:nth-child(2) { animation-delay: 0.2s; }
+.wish-list li:nth-child(3) { animation-delay: 0.3s; }
+.wish-list li:nth-child(4) { animation-delay: 0.4s; }
+.wish-list li:nth-child(5) { animation-delay: 0.5s; }
+.wish-list li:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slide-in {
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.wish-footer {
+    text-align: center;
+    font-size: clamp(1.1rem, 2.8vw, 1.3rem) !important;
+    font-weight: 600;
+    color: #FF1493;
+    margin-top: 25px !important;
+}
+
+.wish-signature {
+    text-align: center;
+    font-style: italic;
+    color: #FF69B4;
+    font-size: clamp(1rem, 2.5vw, 1.15rem) !important;
+    margin-top: 20px !important;
+}
+
+.close-wish-card {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+    transition: all 0.3s ease;
+}
+
+.close-wish-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 7px 20px rgba(255, 105, 180, 0.6);
+}
+
+.close-wish-card:active {
+    transform: scale(0.95);
+}
+
+/* Enhanced Mobile Responsive */
+@media (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    .wishes-content,
+    .main-greeting {
+        padding: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cake-container {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .cake-hint {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+        top: -30px;
+    }
+    
+    .birthday-cake {
+        width: 60px;
+        height: 80px;
+    }
+    
+    .layer1 {
+        height: 25px;
+        width: 60px;
+    }
+    
+    .layer2 {
+        bottom: 23px;
+        height: 25px;
+        width: 50px;
+        left: 5px;
+    }
+    
+    .layer3 {
+        bottom: 46px;
+        height: 20px;
+        width: 40px;
+        left: 10px;
+    }
+    
+    .candle {
+        width: 4px;
+        height: 15px;
+        top: -15px;
+    }
+    
+    .flame {
+        width: 6px;
+        height: 10px;
+        top: -10px;
+    }
+    
+    .main-greeting {
+        padding: 1.5rem;
+    }
+    
+    .hero {
+        padding: 40px 15px;
+        min-height: 90vh;
+    }
+    
+    .sparkle {
+        font-size: 1.5rem;
+    }
+    
+    .wishes-content {
+        padding: 2rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .wish-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    
+    .wish-card-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .wish-emoji {
+        font-size: 2rem;
+    }
+    
+    .wish-list li {
+        padding: 10px 12px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cake-container {
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .birthday-cake {
+        width: 50px;
+        height: 65px;
+    }
+    
+    .layer1 {
+        height: 20px;
+        width: 50px;
+    }
+    
+    .layer2 {
+        bottom: 18px;
+        height: 20px;
+        width: 40px;
+        left: 5px;
+    }
+    
+    .layer3 {
+        bottom: 36px;
+        height: 18px;
+        width: 32px;
+        left: 9px;
+    }
+    
+    .candle {
+        width: 3px;
+        height: 12px;
+        top: -12px;
+    }
+    
+    .flame {
+        width: 5px;
+        height: 8px;
+        top: -8px;
+    }
+    
+    .hearts-container .falling-heart {
+        font-size: 20px !important;
+    }
+    
+    .confetto {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .balloon {
+        font-size: 2rem;
+    }
+    
+    .sparkle {
+        font-size: 1.2rem;
+    }
+    
+    .wishes-content {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+    
+    .main-greeting {
+        padding: 1.2rem;
+        border-radius: 15px;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .photo-frame {
+        border-width: 3px;
+        border-radius: 15px;
+    }
+    
+    .cake-hint {
+        font-size: 0.75rem;
+        padding: 3px 8px;
+        top: -28px;
+    }
+    
+    .wish-card {
+        padding: 25px 15px;
+        border-radius: 15px;
+        max-height: 85vh;
+    }
+    
+    .wish-card-header {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .wish-card-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .wish-emoji {
+        font-size: 1.5rem;
+    }
+    
+    .wish-list li {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+    
+    .close-wish-card {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+    
+    .wish-card-overlay {
+        padding: 15px;
+    }
+}
+
+/* Smooth transitions for all elements */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Remove transition for animations */
+[class*="animation"],
+[class*="animate"],
+.particle,
+.falling-heart,
+.flame {
+    transition: none;
+}

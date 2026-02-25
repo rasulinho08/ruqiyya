@@ -24,6 +24,66 @@ function createParticles() {
     }
 }
 
+// Create falling hearts
+function createFallingHearts() {
+    const heartsContainer = document.getElementById('hearts');
+    const heartEmojis = ['❤️', '💕', '💖', '💗', '💝', '💓', '💞'];
+    
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('falling-heart');
+        heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        
+        // Random position
+        heart.style.left = `${Math.random() * 100}%`;
+        
+        // Random animation duration between 3-6 seconds
+        heart.style.animationDuration = `${Math.random() * 3 + 3}s`;
+        
+        // Random size
+        const size = Math.random() * 15 + 15;
+        heart.style.fontSize = `${size}px`;
+        
+        heartsContainer.appendChild(heart);
+        
+        // Remove after animation
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 800); // Create a new heart every 800ms
+}
+
+// Create confetti
+function createConfetti() {
+    const confettiContainer = document.getElementById('confetti');
+    const colors = ['#FFB6C1', '#FF69B4', '#FFD700', '#FFA500', '#FF1493', '#DDA0DD', '#87CEEB'];
+    
+    setInterval(() => {
+        const confetto = document.createElement('div');
+        confetto.classList.add('confetto');
+        
+        // Random color
+        confetto.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        // Random position
+        confetto.style.left = `${Math.random() * 100}%`;
+        
+        // Random animation duration
+        confetto.style.animationDuration = `${Math.random() * 2 + 2}s`;
+        
+        // Random rotation
+        confetto.style.setProperty('--rotation', `${Math.random() * 360}deg`);
+        
+        confettiContainer.appendChild(confetto);
+        
+        // Remove after animation
+        setTimeout(() => {
+            confetto.remove();
+        }, 4000);
+    }, 200); // Create confetti more frequently
+}
+
+
 // Intersection Observer for scroll animations
 function setupScrollAnimations() {
     const observerOptions = {
@@ -277,3 +337,76 @@ if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) {
     `;
     document.head.appendChild(style);
 }
+
+// Initialize falling hearts
+createFallingHearts();
+
+// Initialize confetti
+createConfetti();
+
+// Birthday Cake Click - Blow out candles and show wish card
+const cake = document.getElementById('cake');
+const cakeContainer = document.getElementById('cakeContainer');
+const wishCardOverlay = document.getElementById('wishCardOverlay');
+const closeWishCard = document.getElementById('closeWishCard');
+
+let candlesBlown = false;
+
+cake.addEventListener('click', () => {
+    if (!candlesBlown) {
+        candlesBlown = true;
+        
+        // Add blow effect to candles
+        const flames = document.querySelectorAll('.flame');
+        flames.forEach((flame, index) => {
+            setTimeout(() => {
+                flame.style.animation = 'blow-out 0.5s ease-out forwards';
+            }, index * 100);
+        });
+        
+        // Hide hint
+        const hint = document.querySelector('.cake-hint');
+        if (hint) {
+            hint.style.opacity = '0';
+        }
+        
+        // Create extra confetti burst
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                const confettiContainer = document.getElementById('confetti');
+                const colors = ['#FFB6C1', '#FF69B4', '#FFD700', '#FFA500', '#FF1493', '#DDA0DD', '#87CEEB'];
+                
+                const confetto = document.createElement('div');
+                confetto.classList.add('confetto');
+                confetto.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetto.style.left = `${45 + Math.random() * 10}%`;
+                confetto.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                confetto.style.setProperty('--rotation', `${Math.random() * 360}deg`);
+                
+                confettiContainer.appendChild(confetto);
+                
+                setTimeout(() => confetto.remove(), 4000);
+            }, i * 50);
+        }
+        
+        // Show wish card after delay
+        setTimeout(() => {
+            wishCardOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }, 1500);
+    }
+});
+
+// Close wish card
+closeWishCard.addEventListener('click', () => {
+    wishCardOverlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+});
+
+// Close on overlay click
+wishCardOverlay.addEventListener('click', (e) => {
+    if (e.target === wishCardOverlay) {
+        wishCardOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+});

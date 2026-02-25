@@ -1,55 +1,121 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="az">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>С Днём Рождения, Ругийа! 🎉</title>
+    <title>Ad gününüz mübarək, Lala! 🎉❤️</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Floating particles background -->
     <div class="particles-container" id="particles"></div>
+    
+    <!-- Falling hearts animation -->
+    <div class="hearts-container" id="hearts"></div>
+    
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confetti"></div>
+    
+    <!-- Balloons -->
+    <div class="balloons-container">
+        <div class="balloon balloon-1">🎈</div>
+        <div class="balloon balloon-2">🎈</div>
+        <div class="balloon balloon-3">🎈</div>
+        <div class="balloon balloon-4">🎈</div>
+    </div>
+    
+    <!-- Birthday cake animation -->
+    <div class="cake-container" id="cakeContainer">
+        <div class="birthday-cake" id="cake">
+            <div class="cake-layer layer3"></div>
+            <div class="cake-layer layer2"></div>
+            <div class="cake-layer layer1"></div>
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+            <div class="candle candle2">
+                <div class="flame"></div>
+            </div>
+            <div class="candle candle3">
+                <div class="flame"></div>
+            </div>
+        </div>
+        <div class="cake-hint">🎂 Klik et!</div>
+    </div>
+    
+    <!-- Wish Card Modal -->
+    <div class="wish-card-overlay" id="wishCardOverlay">
+        <div class="wish-card">
+            <div class="wish-card-header">
+                <span class="wish-emoji">💝</span>
+                <h2>Xüsusi Arzu</h2>
+                <span class="wish-emoji">💝</span>
+            </div>
+            <div class="wish-card-content">
+                <p class="wish-main">🌟 Ən gözəl arzular sənin olsun! 🌟</p>
+                <p>Lala, bu gözəl gündə ürəkdən arzulamıram ki:</p>
+                <ul class="wish-list">
+                    <li>✨ Hər günün bu qədər xoşbəxt keçsin</li>
+                    <li>💖 Sevgi və məhəbbət həmişə yanında olsun</li>
+                    <li>🌈 Bütün arzuların gerçəkləşsin</li>
+                    <li>🎯 Hər işində uğur qazanasan</li>
+                    <li>💪 Həmişə güclü və sağlam qalasan</li>
+                    <li>😊 Gülüşün heç vaxt solmasın</li>
+                </ul>
+                <p class="wish-footer">Yaşın mübarək! Sənə gözəlliklərlə dolu olsun! 🎂🎉</p>
+                <p class="wish-signature">Səni sevən xala oğlundan 💕</p>
+            </div>
+            <button class="close-wish-card" id="closeWishCard">Bağla ❤️</button>
+        </div>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero" id="hero">
         <div class="hero-content">
             <h1 class="main-title">
-                <span class="letter">С</span>
+                <span class="letter">A</span>
+                <span class="letter">d</span>
                 <span class="letter"> </span>
-                <span class="letter">Д</span>
-                <span class="letter">н</span>
-                <span class="letter">ё</span>
-                <span class="letter">м</span>
+                <span class="letter">g</span>
+                <span class="letter">ü</span>
+                <span class="letter">n</span>
+                <span class="letter">ü</span>
+                <span class="letter">n</span>
+                <span class="letter">ü</span>
+                <span class="letter">z</span>
                 <span class="letter"> </span>
-                <span class="letter">Р</span>
-                <span class="letter">о</span>
-                <span class="letter">ж</span>
-                <span class="letter">д</span>
-                <span class="letter">е</span>
-                <span class="letter">н</span>
-                <span class="letter">и</span>
-                <span class="letter">я</span>
+                <span class="letter">m</span>
+                <span class="letter">ü</span>
+                <span class="letter">b</span>
+                <span class="letter">a</span>
+                <span class="letter">r</span>
+                <span class="letter">ə</span>
+                <span class="letter">k</span>
                 <span class="letter">,</span>
                 <span class="letter"> </span>
-                <span class="letter highlight">Р</span>
-                <span class="letter highlight">у</span>
-                <span class="letter highlight">г</span>
-                <span class="letter highlight">и</span>
-                <span class="letter highlight">й</span>
-                <span class="letter highlight">а</span>
+                <span class="letter highlight">L</span>
+                <span class="letter highlight">a</span>
+                <span class="letter highlight">l</span>
+                <span class="letter highlight">a</span>
                 <span class="letter">!</span>
                 <span class="letter"> </span>
                 <span class="emoji">🎉</span>
-                <span class="emoji">✨</span>
+                <span class="emoji">❤️</span>
+                <span class="emoji">💖</span>
             </h1>
-            <p class="subtitle">Сегодня начинается новый, яркий и волшебный год твоей жизни.</p>
+            <p class="subtitle">Bu gün sənin üçün xüsusi və xoşbəxt bir gündür ❤️</p>
             
-            <div class="main-greeting">
-                <p>Ругийа, с самым добрым и светлым тебе утром!</p>
-                <p>Пусть твой праздник начинается с улыбки и продолжается только хорошими моментами. Ты человек, который всегда приносит тепло, настроение и энергию — особенно своим танцевальным талантом. Пусть в этот день всё вокруг будет таким же лёгким и красивым, как твои движения.</p>
-                <p>Желаю тебе огромного счастья, удачи, силы верить в себя и смелости идти к мечтам. Пусть твои 16 начнутся ярко, мягко и по-настоящему незабываемо.</p>
-            </div>
-        </div>
+<div class="main-greeting">
+    <p>Əziz Lala, ad günün mübarək! 💖</p>
+
+    <p>Səni bu gözəl günündə ürəkdən təbrik edirəm. Sən həmişə mehribanlığın, səmimiyyətin və o isti enerjinlə ətrafındakı hər kəsə təsir edirsən. Gülüşün insanın içini açır, yanında olmaq isə adama rahatlıq verir ✨</p>
+
+    <p>Sənə uğur, xoşbəxtlik, sağlamlıq və ürəyində tutduğun bütün arzuların gerçəkləşməsini arzulayıram. Hər günün əvvəlkindən daha gözəl, daha yaddaqalan olsun 🌸</p>
+
+    <p>Sən həqiqətən çox dəyərli və xüsusi bir insansan. Həmişə olduğun kimi qal — səmimi, güclü və parlaq ✨</p>
+
+    <p class="hearts-row">❤️ 💕 💖 💗 💝 💓 💞</p>
+</div>
         
         <div class="dancing-waves">
             <div class="wave wave1"></div>
@@ -64,35 +130,18 @@
             <div class="gallery-grid">
                 <div class="photo-card" data-animate>
                     <div class="photo-frame portrait">
-                        <img src="WhatsApp Image 2025-11-24 at 00.33.23_10e2e3df.jpg" alt="Ругийа" loading="lazy">
+                        <img src="image copy 2.png" alt="Lala" loading="lazy">
                     </div>
                 </div>
                 <div class="photo-card" data-animate>
                     <div class="photo-frame">
-                        <img src="WhatsApp Image 2025-11-24 at 00.33.22_2b5f67b5.jpg" alt="Ругийа" loading="lazy">
+                        <img src="image copy.png" alt="Lala" loading="lazy">
                     </div>
                 </div>
                 <div class="photo-card" data-animate>
                     <div class="photo-frame">
-                        <img src="WhatsApp Image 2025-11-24 at 00.33.22_a097194e.jpg" alt="Ругийа" loading="lazy">
+                        <img src="image.png" alt="Lala" loading="lazy">
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="about-content" data-animate>
-                <h2 class="section-title">Немного о Ругийе</h2>
-                <div class="about-text">
-                    <p>Ругийа — невероятно светлый и творческий человек. Она умеет делать обычный день ярче, а любое настроение — лучше. Танцы — её энергия, её стиль, её атмосфера. В каждом движении у неё есть что-то своё, особенное. Она добрая, искренняя, умная и всегда остаётся собой — настоящей.</p>
-                </div>
-                <div class="decorative-lines">
-                    <div class="dance-line line1"></div>
-                    <div class="dance-line line2"></div>
-                    <div class="dance-line line3"></div>
                 </div>
             </div>
         </div>
@@ -102,20 +151,29 @@
     <section class="wishes" id="wishes">
         <div class="container">
             <div class="wishes-content" data-animate>
-                <h2 class="section-title">Тёплые слова для тебя</h2>
-                <div class="wishes-text">
-                    <p>Пусть этот год подарит тебе новые победы, новые достижения и больше уверенности в том, какой прекрасный человек ты есть.</p>
-                    <p>Пусть рядом всегда будут те, кто ценит тебя, уважает, поддерживает и искренне любит твою лёгкую, тёплую и яркую энергию.</p>
-                    <p>Желаю тебе настоящего счастья — спокойного, уверенного, большого.<br>
-                    Пусть здоровье, удача, красота и вдохновение всегда будут рядом.<br>
-                    Продолжай танцевать, мечтать, смеяться, стремиться вперёд и сиять так, как умеешь только ты.</p>
-                    <p class="final-wish">С 16-летием тебя, Ругийа — с самым красивым возрастом, когда всё только начинается.</p>
-                </div>
+                <h2 class="section-title">Rasul'dan təbrik 💖</h2>
+<div class="wishes-text">
+    <p>Lala, ad günün mübarək! 🎉❤️</p>
+
+    <p>Sənin necə gözəl ürəkli və mehriban insan olduğunu hamı bilir. Həmişə gülərüz olursan, dəstək olursan və olduğun yerə xüsusi bir istilik qatırsan 💕</p>
+
+    <p>Sənə bol-bol xoşbəxtlik, sağlamlıq və uğur arzu edirəm. Ürəyində nə arzu varsa, hamısı bir-bir gerçəkləşsin ✨</p>
+
+    <p>Sən mənim üçün çox dəyərlisən və ən sevdiyim xalam qızımsan 💗 Həmişə belə səmimi, pozitiv və parlaq qal!</p>
+
+    <p>Və ən əsası… həyatın o qədər gözəl keçsin ki, tortun kaloriləri belə sayılmasın! 🎂😄</p>
+
+    <p class="final-wish">Yaşın mübarək! Ad günün bol gülüşlü, sürprizli və unudulmaz olsun! 🎉💕</p>
+
+    <p class="kiss-message">Səni qucaqlayıram 😊</p>
+</div>
                 <div class="sparkles">
-                    <span class="sparkle">✨</span>
-                    <span class="sparkle">💫</span>
-                    <span class="sparkle">⭐</span>
-                    <span class="sparkle">✨</span>
+                    <span class="sparkle">❤️</span>
+                    <span class="sparkle">💖</span>
+                    <span class="sparkle">💕</span>
+                    <span class="sparkle">💗</span>
+                    <span class="sparkle">💝</span>
+                    <span class="sparkle">❤️</span>
                 </div>
             </div>
         </div>
@@ -123,7 +181,7 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <p>Сделано специально для Ругийи 💗</p>
+        <p>Xüsusi olaraq Lala üçün hazırlanmışdır 💗❤️💕</p>
     </footer>
 
     <script src="script.js"></script>
